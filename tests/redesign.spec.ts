@@ -50,7 +50,7 @@ test.describe("homepage", () => {
       "Life Insurance",
       "Final Expense",
       "Mortgage Protection",
-      "Family Protection",
+      "Indexed Universal Life (IUL)",
       "Living Benefits",
       "Term Life",
       "Whole Life / Permanent Coverage",

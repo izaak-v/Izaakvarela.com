@@ -8,7 +8,7 @@ import { mailto } from "@/lib/format";
 
 export const metadata = pageMetadata({
   title: "Contact",
-  description: `Call, email, or message ${profile.name}, ${profile.title}, about life insurance, final expense, mortgage protection, family protection, or living benefits.`,
+  description: `Call, email, or message ${profile.name}, ${profile.title}, about life insurance, final expense, mortgage protection, indexed universal life (IUL), or living benefits.`,
   path: "/contact",
 });
 

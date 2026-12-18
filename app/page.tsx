@@ -8,9 +8,12 @@ import { CoverageCta } from "@/components/CoverageCta";
 import { CredentialCard } from "@/components/CredentialCard";
 import { Icon } from "@/components/Icon";
 import { QuoteForm } from "@/components/QuoteForm";
+import { Faq } from "@/components/Faq";
+import { homeFaqs } from "@/content/faqs";
+import { processSteps } from "@/content/process";
 import { Testimonials } from "@/components/Testimonials";
 import { mailto } from "@/lib/format";
-import { personJsonLd } from "@/lib/structured-data";
+import { faqPageJsonLd, personJsonLd } from "@/lib/structured-data";
 
 const expectations = [
   {
@@ -23,18 +26,6 @@ const expectations = [
     text: "Income, final expenses, your mortgage and the people you love.",
   },
   { title: "No pressure", text: "Free consultations, and the decision is always yours." },
-];
-
-const nextSteps = [
-  { title: "Tell me what you need", text: "A few details — it takes about a minute." },
-  {
-    title: "We talk it through",
-    text: "I'll reach out to review your goals and answer questions.",
-  },
-  {
-    title: "Compare your options",
-    text: "See coverage that may fit, then decide on your timeline.",
-  },
 ];
 
 export default function Home() {
@@ -132,7 +123,8 @@ export default function Home() {
             <p className="lead">
               I&rsquo;m {profile.name}, an independent licensed life insurance agent. I help
               individuals and families understand their options and choose coverage that protects
-              their income, final expenses, mortgage and loved ones.
+              their income, final expenses, mortgage and loved ones. You work directly with me, from
+              our first conversation through your application &mdash; not a call center.
             </p>
             <h3 className="list-title">What you can expect</h3>
             <ul className="expect-list">
@@ -227,6 +219,11 @@ export default function Home() {
                         </div>
                       </dl>
                       <CoverageCta interest={s.title}>{s.cta}</CoverageCta>
+                      {s.guide ? (
+                        <Link className="coverage-cta-link coverage-guide-link" href={s.guide.href}>
+                          {s.guide.label} <Icon name="arrow" size={16} />
+                        </Link>
+                      ) : null}
                     </div>
                   </details>
                 </div>
@@ -320,7 +317,34 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 8. REQUEST COVERAGE */}
+      {/* 8. FAQ */}
+      <section id="faq" className="section" aria-labelledby="faq-title">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd(homeFaqs)) }}
+        />
+        <div className="container faq-grid">
+          <div>
+            <p className="eyebrow eyebrow-dark">FAQ</p>
+            <h2 id="faq-title">Common questions</h2>
+            <p className="section-intro">
+              Short, general answers. Your options depend on your situation and each insurance
+              company&rsquo;s underwriting.
+            </p>
+            <p className="faq-more">
+              <Link className="text-link" href="/indexed-universal-life">
+                Read the full IUL guide &rarr;
+              </Link>
+              <Link className="text-link" href="/contact">
+                More questions &rarr;
+              </Link>
+            </p>
+          </div>
+          <Faq items={homeFaqs} />
+        </div>
+      </section>
+
+      {/* 9. REQUEST COVERAGE */}
       <section id="request" className="section request" aria-labelledby="request-title">
         <div className="container request-grid">
           <div className="request-copy">
@@ -331,7 +355,7 @@ export default function Home() {
               obligation.
             </p>
             <ol className="steps">
-              {nextSteps.map((s, i) => (
+              {processSteps.map((s, i) => (
                 <li key={s.title}>
                   <span className="step-num" aria-hidden="true">
                     {i + 1}
@@ -350,7 +374,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 9. SCHEDULE / CONTACT */}
+      {/* 10. SCHEDULE / CONTACT */}
       <section className="connect-band" aria-labelledby="connect-title">
         <div className="container connect-inner">
           <div>

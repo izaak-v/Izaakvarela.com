@@ -1,3 +1,5 @@
+import { iulFaqs } from "@/content/iul";
+
 export type Faq = {
   question: string;
   answer: string;
@@ -21,6 +23,16 @@ export const faqs: Faq[] = [
     question: "Can you help compare different types of coverage?",
     answer:
       "Yes. I can explain how term, permanent, and final expense coverage generally differ, and walk through how each may line up with your goals. Availability, pricing, and features depend on the insurance company and on underwriting.",
+  },
+  {
+    question: "How much life insurance do I need?",
+    answer:
+      "It depends on what you want the coverage to do: replace income for a number of years, pay off a mortgage or other debts, cover final expenses, or leave something for the people you love. We look at those needs together, along with your budget, before talking about any specific policy.",
+  },
+  {
+    question: "Is the life insurance through my job enough?",
+    answer:
+      "Workplace coverage can be a helpful start, but it is often a set amount or a multiple of your salary, and it may end or change if you leave the job. It's worth comparing what you have with what your family would actually need.",
   },
   {
     question: "What is final expense insurance?",
@@ -50,3 +62,16 @@ export const faqs: Faq[] = [
     link: { href: "/schedule", label: "Schedule a follow-up" },
   },
 ];
+
+const byQuestion = (q: string) => [...faqs, ...iulFaqs].find((f) => f.question === q)!;
+
+/** A short mix for the homepage: IUL, final expense and general life insurance questions. */
+export const homeFaqs: Faq[] = [
+  "What does a consultation cost?",
+  "How much life insurance do I need?",
+  "What is Indexed Universal Life insurance?",
+  "Can an IUL policy lose cash value?",
+  "What is final expense insurance?",
+  "Is the life insurance through my job enough?",
+  "How can I verify your license?",
+].map(byQuestion);

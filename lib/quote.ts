@@ -7,7 +7,7 @@ export const QUOTE_INTERESTS = [
   "Life Insurance",
   "Final Expense",
   "Mortgage Protection",
-  "Family Protection",
+  "Indexed Universal Life (IUL)",
   "Living Benefits",
   "Term Life",
   "Whole Life / Permanent Coverage",

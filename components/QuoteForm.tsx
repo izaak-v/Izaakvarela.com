@@ -9,6 +9,7 @@ import {
   QUOTE_CONSENT_TEXT,
   QUOTE_INTERESTS,
   QUOTE_INTEREST_EVENT,
+  type QuoteInterest,
   formatQuoteEmail,
   quoteSubject,
   validateQuote,
@@ -16,7 +17,12 @@ import {
 import { Icon } from "./Icon";
 import { SmsChoice } from "./SmsChoice";
 
-type Props = { email: string; phone: { display: string; tel: string } | null };
+type Props = {
+  email: string;
+  phone: { display: string; tel: string } | null;
+  /** Preselects "What are you looking for?" (e.g. on a product page). */
+  defaultInterest?: QuoteInterest;
+};
 
 type Status =
   | { kind: "idle" }
@@ -25,7 +31,7 @@ type Status =
   | { kind: "fallback"; mailtoHref: string }
   | { kind: "error"; message: string; field?: string };
 
-export function QuoteForm({ email, phone }: Props) {
+export function QuoteForm({ email, phone, defaultInterest }: Props) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const inFlight = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
@@ -237,7 +243,7 @@ export function QuoteForm({ email, phone }: Props) {
             ref={interestRef}
             id="q-interest"
             name="interest"
-            defaultValue=""
+            defaultValue={defaultInterest ?? ""}
             {...invalid("interest")}
           >
             <option value="">Choose one</option>

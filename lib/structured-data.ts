@@ -1,5 +1,6 @@
 import { profile } from "@/content/profile";
 import { licenses } from "@/content/licenses";
+import type { Faq } from "@/content/faqs";
 
 export function personJsonLd() {
   const active = licenses.filter((l) => l.status === "active");
@@ -36,7 +37,7 @@ export function personJsonLd() {
       "Life insurance",
       "Final expense insurance",
       "Mortgage protection",
-      "Family protection",
+      "Indexed universal life insurance",
       "Living benefits",
     ],
     contactPoint: {
@@ -46,5 +47,18 @@ export function personJsonLd() {
       ...(profile.phone ? { telephone: profile.phone.tel } : {}),
       availableLanguage: "English",
     },
+  };
+}
+
+/** schema.org FAQPage for a list of questions shown on the page. */
+export function faqPageJsonLd(items: Faq[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 }
