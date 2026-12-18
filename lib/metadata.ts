@@ -3,7 +3,7 @@ import { profile } from "@/content/profile";
 
 export const siteTitle = `${profile.name} | ${profile.title}`;
 export const siteDescription =
-  "Izaak Varela is a licensed life insurance agent helping individuals and families review life insurance, final expense, mortgage protection, family protection, and living benefits options.";
+  "Izaak Varela is a licensed life insurance agent helping individuals and families review life insurance, final expense, mortgage protection, indexed universal life (IUL), term, whole life, and living benefits options.";
 
 export function pageMetadata(opts: {
   title: string;

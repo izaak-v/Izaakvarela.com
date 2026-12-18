@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { faqs } from "@/content/faqs";
+import { faqs as allFaqs, type Faq as FaqItem } from "@/content/faqs";
 
-export function Faq() {
+export function Faq({ items = allFaqs }: { items?: FaqItem[] }) {
   return (
     <div className="faq-list">
-      {faqs.map((f) => (
+      {items.map((f) => (
         <details key={f.question} className="faq-item">
           <summary>
             <span>{f.question}</span>

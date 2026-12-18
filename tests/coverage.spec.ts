@@ -4,7 +4,7 @@ const COVERAGE = [
   "Life Insurance",
   "Final Expense",
   "Mortgage Protection",
-  "Family Protection",
+  "Indexed Universal Life (IUL)",
   "Living Benefits",
   "Term Life",
   "Whole Life / Permanent Coverage",
@@ -58,7 +58,10 @@ test.describe("coverage breakdowns", () => {
       }
       const points = detail.locator("dd ul li");
       expect(await points.count()).toBeGreaterThanOrEqual(1);
-      await expect(detail.locator(".coverage-cta-link")).toHaveAttribute("href", "#request");
+      await expect(detail.locator(".coverage-cta-link:not(.coverage-guide-link)")).toHaveAttribute(
+        "href",
+        "#request",
+      );
     }
   });
 
@@ -110,7 +113,10 @@ test.describe("coverage breakdowns", () => {
   test("copy stays general: no rates, guarantees or personal recommendations", async ({ page }) => {
     await page.goto("/");
     for (let i = 0; i < COVERAGE.length; i++) await rows(page).nth(i).locator("summary").click();
-    const text = (await page.locator("#coverage").innerText()).toLowerCase();
+    // "participation rates" is a required IUL disclosure term, not a premium quote.
+    const text = (await page.locator("#coverage").innerText())
+      .toLowerCase()
+      .replaceAll("participation rates", "");
     for (const banned of [
       "guarantee",
       "approval",
@@ -150,7 +156,7 @@ const CTA_TO_OPTION: [cta: string, option: string][] = [
   ["Explore Life Insurance Options", "Life Insurance"],
   ["Explore Final Expense Coverage", "Final Expense"],
   ["Explore Mortgage Protection", "Mortgage Protection"],
-  ["Build a Family Protection Plan", "Family Protection"],
+  ["Explore Your IUL Options", "Indexed Universal Life (IUL)"],
   ["Learn About Living Benefits", "Living Benefits"],
   ["Explore Term Coverage", "Term Life"],
   ["Explore Permanent Coverage", "Whole Life / Permanent Coverage"],

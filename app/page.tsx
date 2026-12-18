@@ -227,6 +227,11 @@ export default function Home() {
                         </div>
                       </dl>
                       <CoverageCta interest={s.title}>{s.cta}</CoverageCta>
+                      {s.guide ? (
+                        <Link className="coverage-cta-link coverage-guide-link" href={s.guide.href}>
+                          {s.guide.label} <Icon name="arrow" size={16} />
+                        </Link>
+                      ) : null}
                     </div>
                   </details>
                 </div>

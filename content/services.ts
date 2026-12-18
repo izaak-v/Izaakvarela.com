@@ -27,6 +27,8 @@ export type Service = {
     keyPoints: string[];
   };
   cta: string;
+  /** Optional link to a dedicated page with more detail. */
+  guide?: { href: string; label: string };
   icon: IconName;
   image?: string;
 };
@@ -87,22 +89,24 @@ export const services: Service[] = [
     icon: "home",
   },
   {
-    id: "family-protection",
-    title: "Family Protection",
+    id: "indexed-universal-life",
+    title: "Indexed Universal Life (IUL)",
     summary:
-      "A needs-based plan around income, dependents and major obligations — not a single product.",
+      "Permanent coverage with cash value that can earn interest linked to a market index, within limits.",
     details: {
-      what: "A planning approach rather than one specific policy. It can combine coverage intended to help replace income, protect dependents, cover major obligations and provide financial support after a death.",
-      oftenFor: "Parents, partners and caregivers with people who rely on them.",
-      why: "It looks at the whole picture — income, debts, childcare and future costs like education — so coverage lines up with what your family would actually need.",
+      what: "Indexed Universal Life combines permanent life insurance protection with the potential to build cash value linked to the performance of a market index. Your money is not invested in the market; interest is credited based on index movement, within the policy's caps and participation rates.",
+      oftenFor:
+        "People with a long-term need for life insurance who can fund a policy consistently and want flexible premiums and cash value potential.",
+      why: "It is designed to provide lifelong protection while the cash value has the potential to grow tax-deferred, with more flexibility than some other permanent policies.",
       keyPoints: [
-        "Built around your family's needs, not a product",
-        "May combine term and permanent coverage",
-        "Options vary by carrier, state and eligibility",
+        "Permanent protection when the policy stays adequately funded",
+        "Index-linked crediting is limited by caps and participation rates; a 0% floor doesn't stop policy charges from reducing cash value",
+        "Loans and withdrawals reduce cash value and the death benefit and can have tax consequences",
       ],
     },
-    cta: "Build a Family Protection Plan",
-    icon: "users",
+    cta: "Explore Your IUL Options",
+    guide: { href: "/indexed-universal-life", label: "Read the full IUL guide" },
+    icon: "pulse",
   },
   {
     id: "living-benefits",
