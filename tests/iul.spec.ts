@@ -202,3 +202,46 @@ test.describe("links and discoverability", () => {
     }
   });
 });
+
+test.describe("recommended enhancements", () => {
+  test("navigation reaches the IUL guide and the FAQ", async ({ page }) => {
+    // The hamburger menu is used below 1024px; the desktop nav above it.
+    const nav = async () => {
+      const toggle = page.locator(".menu-toggle");
+      if (await toggle.isVisible()) {
+        await toggle.click();
+        await expect(page.locator("#mobile-menu")).toBeVisible();
+        return page.locator("#mobile-menu");
+      }
+      return page.locator("header nav").first();
+    };
+    await page.goto("/");
+    await (await nav()).getByRole("link", { name: "IUL", exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${IUL_PATH}$`));
+    await page.goto("/contact");
+    await (await nav()).getByRole("link", { name: "FAQ", exact: true }).click();
+    await expect(page).toHaveURL(/\/#faq$/);
+    await expect(page.locator("#faq h2")).toBeInViewport();
+    await noHorizontalScroll(page);
+  });
+
+  test("homepage FAQ, three-step process and direct-agent positioning", async ({ page }) => {
+    await page.goto("/");
+    const faq = page.locator("#faq");
+    for (const q of [
+      "What is Indexed Universal Life insurance?",
+      "Can an IUL policy lose cash value?",
+      "What is final expense insurance?",
+      "How much life insurance do I need?",
+    ])
+      await expect(faq.locator("summary").filter({ hasText: q })).toHaveCount(1);
+    const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(ld.some((j) => JSON.parse(j)["@type"] === "FAQPage")).toBe(true);
+    await expect(page.locator("#request .steps strong")).toHaveText([
+      "Discuss your goals",
+      "Compare options",
+      "Apply for coverage",
+    ]);
+    await expect(page.locator("#about")).toContainText("You work directly with me");
+  });
+});

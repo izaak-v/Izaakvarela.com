@@ -3331,3 +3331,10 @@ html.menu-open {
 .page-hero .hero-actions {
   margin-top: 1.75rem;
 }
+
+.faq-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 1rem 0 0;
+}

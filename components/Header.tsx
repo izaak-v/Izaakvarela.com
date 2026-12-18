@@ -7,9 +7,11 @@ import { Icon } from "./Icon";
 
 const links = [
   { href: "/#coverage", label: "Coverage" },
+  { href: "/indexed-universal-life", label: "IUL" },
   { href: "/#about", label: "About" },
   { href: "/#carriers", label: "Carriers" },
   { href: "/credentials", label: "Credentials" },
+  { href: "/#faq", label: "FAQ" },
   { href: "/schedule", label: "Schedule" },
   { href: "/contact", label: "Contact" },
 ];
